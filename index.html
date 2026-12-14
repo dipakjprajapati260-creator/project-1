@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<title>Dipak Prajapati | Robotics & Innovation</title>
+
+<style>
+:root {
+  --bg:#080d16;
+  --panel:#111d2c;
+  --panel2:#192a3e;
+  --white:#f5f7fa;
+  --platinum:#d5dbe4;
+  --silver:#aeb9c8;
+  --muted:#8997a9;
+  --blue:#9dbbd7;
+  --border:rgba(213,219,228,.17);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+section{padding:90px 0}
+.label{color:var(--blue);font-size:12px;letter-spacing:3px;font-weight:bold}
+.heading{font-size:clamp(35px,5vw,55px);line-height:1.1;margin:14px 0}
+.heading span{color:var(--platinum)}
+.description{color:var(--muted);max-width:700px;margin-bottom:30px}
+header{
+  position:fixed;top:0;width:100%;z-index:50;
+  background:#080d16eF;backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:23px;list-style:none}
+.nav-links a{font-size:13px;color:var(--silver)}
+.nav-links a:hover{color:white}
+.menu-btn{display:none;background:transparent;color:white;border:1px solid var(--border);padding:8px 12px;border-radius:8px}
+.hero{
+  min-height:95vh;display:flex;align-items:center;padding-top:110px;
+  background:radial-gradient(circle at 80% 20%,#28415c55,transparent 38%);
+}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,82px);line-height:1.03;letter-spacing:-4px;margin:22px 0}
+.hero h1 span{display:block;color:var(--platinum)}
+.hero p{color:var(--silver);max-width:620px;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;padding:12px 19px;border-radius:9px;border:1px solid var(--border);font-weight:bold}
+.btn.primary{background:var(--platinum);color:#08111c}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
+.tag,.chip{border:1px solid var(--border);padding:5px 10px;border-radius:30px;color:var(--silver);font-size:12px}
+.robot-art{
+  min-height:350px;display:grid;place-items:center;
+  background:radial-gradient(circle,#263e57 0%,transparent 65%);
+}
+.robot-box{
+  background:linear-gradient(145deg,#293d53,#101a28);
+  border:1px solid var(--border);border-radius:25px;padding:35px;
+  box-shadow:0 30px 70px #0008;text-align:center;
+}
+.robot-head{
+  width:100px;height:75px;border-radius:22px;
+  background:linear-gradient(145deg,#f2f5f8,#8799ae);
+  border:5px solid #65778b;margin:auto;position:relative;
+}
+.robot-head:before,.robot-head:after{
+  content:"";position:absolute;top:25px;width:11px;height:11px;
+  border-radius:50%;background:#14283e;box-shadow:0 0 12px #9dc5eb;
+}
+.robot-head:before{left:18px}.robot-head:after{right:18px}
+.robot-body{
+  margin:14px auto 0;width:85px;height:75px;border-radius:15px;
+  background:linear-gradient(145deg,#e1e7ef,#8799ad);
+  display:grid;place-items:center;color:#14283e;font-weight:900;font-size:23px;
+}
+.robot-box small{display:block;color:var(--blue);letter-spacing:3px;margin-top:20px}
+.panel{
+  background:linear-gradient(145deg,#172638,#0e1724);
+  border:1px solid var(--border);padding:27px;border-radius:17px;
+}
+.panel p{color:var(--muted);margin-top:12px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.profile-list{margin-top:18px}
+.profile-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.profile-row span{color:var(--muted)}
+.profile-row b{text-align:right;color:var(--platinum)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{
+  padding:23px;border:1px solid var(--border);border-radius:15px;
+  background:linear-gradient(145deg,#172638,#0e1724);transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px}
+.card p{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.featured{
+  padding:30px;border:1px solid var(--border);border-radius:20px;
+  background:linear-gradient(145deg,#172638,#0e1724);
+}
+.featured p{color:var(--muted);margin:12px 0}
+.challenge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}
+.challenge{padding:11px;border:1px solid var(--border);border-radius:9px;color:var(--silver);font-size:13px}
+.timeline{border-left:1px solid var(--border);padding-left:25px;margin-left:10px}
+.timeline article{position:relative;margin-bottom:25px}
+.timeline article:before{content:"";position:absolute;left:-31px;top:8px;width:10px;height:10px;background:var(--platinum);border-radius:50%}
+.timeline p{color:var(--muted);font-size:14px}
+.idea{background:#111d2c;border:1px solid var(--border);padding:22px;border-radius:14px}
+.idea small{color:var(--blue);letter-spacing:2px}
+.idea p{color:var(--muted);font-size:14px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.contact-card{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+.contact-card p{color:var(--muted);font-size:14px}
+.contact-card a{color:var(--blue);overflow-wrap:anywhere}
+footer{padding:25px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* TYCOON GAME */
+.game-shell{
+  border:1px solid #8299b455;border-radius:20px;overflow:hidden;
+  background:#0b1421;box-shadow:0 25px 70px #0006;
+}
+.game-top{
+  padding:17px 20px;background:#142337;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.game-title{font-weight:900;letter-spacing:1px}
+.game-title span{color:var(--blue)}
+.money{font-size:20px;color:#b9e5c5;font-weight:bold}
+.game-layout{display:grid;grid-template-columns:1fr 260px;min-height:550px}
+.factory-area{
+  position:relative;min-width:0;
+  background:radial-gradient(ellipse at 50% 35%,#243d53,#101d2c 70%);
+  overflow:hidden;
+}
+#factoryCanvas{width:100%;height:100%;min-height:500px;display:block;touch-action:manipulation}
+.game-side{
+  background:#101c2a;border-left:1px solid var(--border);
+  padding:17px;display:flex;flex-direction:column;gap:12px;
+}
+.side-heading{font-size:12px;color:var(--blue);letter-spacing:2px;font-weight:bold}
+.stat-box{padding:12px;background:#1a2a3c;border:1px solid var(--border);border-radius:10px}
+.stat-box small{color:var(--muted)}
+.stat-box strong{display:block;font-size:19px;color:var(--platinum)}
+.shop-item{
+  background:#192a3d;border:1px solid var(--border);border-radius:10px;
+  padding:11px;text-align:left;color:white;width:100%;transition:.2s;
+}
+.shop-item:hover:not(:disabled){border-color:#b8d2ec;background:#263d55}
+.shop-item:disabled{opacity:.4;cursor:not-allowed}
+.shop-item strong{display:block;font-size:13px}
+.shop-item small{color:var(--muted);font-size:11px}
+.shop-item .cost{color:#b9e5c5;float:right}
+.game-message{font-size:12px;color:var(--silver);min-height:38px}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap}
+.game-actions button{
+  flex:1;padding:9px;background:#d5dbe4;color:#101a28;
+  border:0;border-radius:8px;font-weight:bold;font-size:12px;
+}
+.game-actions .reset{background:transparent;color:#e1a7a7;border:1px solid #8b5555}
+.game-help{color:var(--muted);font-size:11px;line-height:1.5}
+.game-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+@media(max-width:800px){
+  .hero-grid,.two-col{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .game-layout{grid-template-columns:1fr}
+  .game-side{border-left:0;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(2,1fr)}
+  .game-side .side-heading,.game-message,.game-help,.game-actions,.game-legend{grid-column:1/-1}
+  #factoryCanvas{min-height:430px}
+}
+@media(max-width:600px){
+  section{padding:70px 0}
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:72px;left:0;width:100%;padding:20px;background:#0d1724;flex-direction:column}
+  .nav-links.open{display:flex}
+  .cards,.contact-grid{grid-template-columns:1fr}
+  .challenge-grid{grid-template-columns:1fr}
+  .game-side{grid-template-columns:1fr 1fr}
+  .hero h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<nav class="container">
+  <a class="logo" href="#home">DIPAK<span>.</span></a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#robofest">Robofest</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ideas">Ideas</a></li>
+    <li><a href="#game">Game</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+  <div class="label">ROBOTICS · TECHNOLOGY · INNOVATION</div>
+  <h1>Hello, I'm <span>Dipak Prajapati.</span></h1>
+  <p>A student, robotics enthusiast and future engineer. I explore technology, build projects, experiment with electronics and turn ideas into practical prototypes.</p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">Explore My Work ↗</a>
+    <a class="btn" href="#about">My Story</a>
+  </div>
+  <div class="tags">
+    <span class="tag">Robotics</span><span class="tag">Electronics</span>
+    <span class="tag">Programming</span><span class="tag">AI</span>
+    <span class="tag">3D Printing</span>
+  </div>
+</div>
+<div class="robot-art">
+  <div class="robot-box">
+    <div class="robot-head"></div>
+    <div class="robot-body">DP</div>
+    <small>DREAM · DESIGN · BUILD</small>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="label">01 / ABOUT ME</div>
+  <h2 class="heading">The person behind <span>the projects.</span></h2>
+  <div class="two-col">
+    <div class="panel">
+      <h3>My Story</h3>
+      <p>My name is Dipak Prajapati. I am a Class 9 student interested in science, technology, engineering and robotics.</p>
+      <p>My robotics journey began during school. I have been exploring electronics, sensors, motors, coding, mechanical design and 3D printing.</p>
+      <p>I enjoy practical learning: connecting components, testing ideas, designing parts, finding mistakes and improving my builds.</p>
+      <p>My long-term ambition is to study robotics, work on intelligent and humanoid robots, and eventually build a technology company.</p>
+    </div>
+    <div class="panel">
+      <h3>Quick Profile</h3>
+      <div class="profile-list">
+        <div class="profile-row"><span>Name</span><b>Dipak Prajapati</b></div>
+        <div class="profile-row"><span>Education</span><b>Class 9</b></div>
+        <div class="profile-row"><span>Interest</span><b>Robotics</b></div>
+        <div class="profile-row"><span>Exploring</span><b>AI · Electronics · CAD</b></div>
+        <div class="profile-row"><span>Location</span><b>Gujarat, India</b></div>
+        <div class="profile-row"><span>Goal</span><b>Robotics Entrepreneur</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="robofest" style="background:#ffffff05;border-block:1px solid var(--border)">
+<div class="container">
+  <div class="label">02 / FEATURED PROJECT</div>
+  <h2 class="heading">Robofest Gujarat <span>6.0</span></h2>
+  <p class="description">An engineering team project combining robotics, electronics, sensors, programming and mechanical design.</p>
+  <div class="featured">
+    <div class="label">AUTONOMOUS ROBOTICS</div>
+    <h2>Autonomous Driving Bot</h2>
+    <p>Our team is working on an autonomous driving robot using Raspberry Pi 4, camera-based vision, sensors and motor control. The project explores how a robot can understand a road environment and respond to driving challenges.</p>
+    <div class="chips">
+      <span class="chip">Raspberry Pi 4</span><span class="chip">OpenCV</span>
+      <span class="chip">Camera Vision</span><span class="chip">Sensors</span><span class="chip">Motor Control</span>
+    </div>
+    <h3 style="margin-top:22px">Challenge Areas</h3>
+    <div class="challenge-grid">
+      <div class="challenge">01 · Autonomous Lane Following</div>
+      <div class="challenge">02 · Traffic Signal Recognition</div>
+      <div class="challenge">03 · Dynamic Obstacle Avoidance</div>
+      <div class="challenge">04 · School Zone Speed Regulation</div>
+      <div class="challenge">05 · Road Sign Recognition</div>
+      <div class="challenge">06 · Autonomous Parking</div>
+      <div class="challenge">07 · Emergency Vehicle Priority</div>
+      <div class="challenge">08 · Mission Completion</div>
+    </div>
+    <p><b style="color:var(--platinum)">My contribution:</b> Builder-focused work, component understanding, assembly and system integration.</p>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="label">03 / PROJECT ARCHIVE</div>
+  <h2 class="heading">My <span>Projects & Experiments.</span></h2>
+  <p class="description">A growing collection of projects, prototypes and experiments from my engineering journey.</p>
+  <div class="cards">
+    <article class="card"><div class="emoji">🚗</div><h3>Autonomous Driving Bot</h3><p>Camera vision, road challenges, sensors and autonomous driving.</p><div class="chips"><span class="chip">Robofest</span><span class="chip">Pi 4</span></div></article>
+    <article class="card"><div class="emoji">🌱</div><h3>HYDROPOT</h3><p>A project exploring technology-assisted plant care and monitoring.</p><div class="chips"><span class="chip">Electronics</span><span class="chip">Sensors</span></div></article>
+    <article class="card"><div class="emoji">🤖</div><h3>HomeBot</h3><p>A humanoid-style robotics concept exploring movement and object interaction.</p><div class="chips"><span class="chip">Robotics</span><span class="chip">Servos</span></div></article>
+    <article class="card"><div class="emoji">🖐</div><h3>Virtual Mouse</h3><p>An OpenCV learning project exploring hand tracking and computer interaction.</p><div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span></div></article>
+    <article class="card"><div class="emoji">🔌</div><h3>Arduino Experiments</h3><p>Practice with LEDs, sensors, buzzers, LCD displays and motor drivers.</p><div class="chips"><span class="chip">Arduino</span><span class="chip">Circuits</span></div></article>
+    <article class="card"><div class="emoji">🧩</div><h3>3D Printing & CAD</h3><p>Exploring Tinkercad, printed fasteners, enclosures and mechanical prototypes.</p><div class="chips"><span class="chip">Bambu A1</span><span class="chip">Tinkercad</span></div></article>
+  </div>
+</div>
+</section>
+
+<section id="ideas" style="background:#ffffff05;border-block:1px solid var(--border)">
+<div class="container">
+  <div class="label">04 / IDEA LAB</div>
+  <h2 class="heading">Ideas for <span>the future.</span></h2>
+  <div class="cards">
+    <article class="idea"><small>IDEA 001</small><h3>Humanoid Robots</h3><p>Robots that can understand instructions, move safely and assist people.</p></article>
+    <article class="idea"><small>IDEA 002</small><h3>Solar-Assisted Robot</h3><p>Exploring a robot combining rechargeable batteries with solar energy support.</p></article>
+    <article class="idea"><small>IDEA 003</small><h3>Robotics Learning Lab</h3><p>A place where students learn engineering by building and testing robots.</p></article>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+  <div class="label">05 / MY TOOLKIT</div>
+  <h2 class="heading">Skills I'm <span>building.</span></h2>
+  <div class="cards">
+    <article class="card"><div class="emoji">⚙️</div><h3>Robotics</h3><p>Robot structures, mechanisms, movement and integration.</p></article>
+    <article class="card"><div class="emoji">🔌</div><h3>Electronics</h3><p>Circuits, voltage, sensors, wiring and testing.</p></article>
+    <article class="card"><div class="emoji">💻</div><h3>Programming</h3><p>Python, Arduino logic and problem solving.</p></article>
+    <article class="card"><div class="emoji">📷</div><h3>Computer Vision</h3><p>OpenCV, camera input and image processing.</p></article>
+    <article class="card"><div class="emoji">🧩</div><h3>CAD & 3D Printing</h3><p>Tinkercad, part design and rapid prototyping.</p></article>
+    <article class="card"><div class="emoji">🧠</div><h3>Engineering Mindset</h3><p>Research, testing, teamwork and iteration.</p></article>
+  </div>
+</div>
+</section>
+
+<section style="background:#ffffff05;border-block:1px solid var(--border)">
+<div class="container">
+  <div class="label">06 / MY JOURNEY</div>
+  <h2 class="heading">Learning through <span>building.</span></h2>
+  <div class="timeline">
+    <article><h3>Curiosity About Robotics</h3><p>Started exploring robotics and technology during school.</p></article>
+    <article><h3>Arduino & Electronics</h3><p>Practised with circuits, LEDs, sensors, displays and motors.</p></article>
+    <article><h3>CAD & 3D Printing</h3><p>Explored 3D modelling and printed parts for prototypes.</p></article>
+    <article><h3>Robofest Gujarat 6.0</h3><p>Working with a team on an autonomous driving robot.</p></article>
+    <article><h3>Next Chapter</h3><p>Building stronger foundations in mechanics, electronics, coding and AI.</p></article>
+  </div>
+</div>
+</section>
+
+<!-- THE SINGLE TYCOON GAME -->
+<section id="game">
+<div class="container">
+  <div class="label">07 / INTERACTIVE GAME</div>
+  <h2 class="heading">ROBO <span>TYCOON.</span></h2>
+  <p class="description">Start with an empty factory. Build machines, create a production line, earn money and grow your robotics empire.</p>
+
+  <div class="game-shell">
+    <div class="game-top">
+      <div class="game-title">⚙ ROBO <span>INDUSTRIES</span></div>
+      <div class="money" id="cash">$ 500</div>
+    </div>
+
+    <div class="game-layout">
+      <div class="factory-area">
+        <canvas id="factoryCanvas" width="900" height="600"></canvas>
+      </div>
+
+      <aside class="game-side">
+        <div class="side-heading">FACTORY OVERVIEW</div>
+        <div class="stat-box"><small>Factory Level</small><strong id="factoryLevel">1</strong></div>
+        <div class="stat-box"><small>Income / second</small><strong id="income">$ 0</strong></div>
+        <div class="stat-box"><small>Machines built</small><strong id="machineCount">0</strong></div>
+
+        <div class="side-heading">BUILD YOUR FACTORY</div>
+
+        <button class="shop-item" data-item="conveyor">
+          <strong>▰ Conveyor Belt <span class="cost">$100</span></strong>
+          <small>Production line · +$2/sec</small>
+        </button>
+        <button class="shop-item" data-item="robot">
+          <strong>🦾 Robot Arm <span class="cost">$250</span></strong>
+          <small>Automated assembly · +$6/sec</small>
+        </button>
+        <button class="shop-item" data-item="generator">
+          <strong>⚡ Generator <span class="cost">$400</span></strong>
+          <small>Power supply · +$10/sec</small>
+        </button>
+        <button class="shop-item" data-item="printer">
+          <strong>▣ 3D Printer <span class="cost">$650</span></strong>
+          <small>Prototype production · +$18/sec</small>
+        </button>
+        <button class="shop-item" data-item="lab">
+          <strong>🔬 AI Research Lab <span class="cost">$1,200</span></strong>
+          <small>Advanced research · +$35/sec</small>
+        </button>
+        <button class="shop-item" data-item="upgrade">
+          <strong>⬆ Factory Expansion <span class="cost">$2,000</span></strong>
+          <small>Expand the factory · +1 level</small>
+        </button>
+
+        <div class="game-message" id="gameMessage">Welcome, CEO! Buy your first machine.</div>
+
+        <div class="game-actions">
+          <button id="collectBtn">Collect bonus +$50</button>
+          <button class="reset" id="resetGame">Reset factory</button>
+        </div>
+
+        <div class="game-legend">
+          <span><i class="legend-dot" style="background:#9dbbd7"></i>Owned</span>
+          <span><i class="legend-dot" style="background:#c6a76c"></i>Production</span>
+        </div>
+        <p class="game-help">Tip: Build machines to increase your automatic income. Your progress is saved in this browser.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="vision" style="background:#ffffff05;border-block:1px solid var(--border)">
+<div class="container">
+  <div class="label">08 / MY VISION</div>
+  <h2 class="heading">Learn deeply.<br><span>Build something meaningful.</span></h2>
+  <p class="description">My dream is to pursue advanced studies in robotics, explore artificial intelligence and humanoid robotics, and eventually create a technology company. I want to build useful technology that solves real problems.</p>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="label">09 / CONNECT</div>
+  <h2 class="heading">Let's connect through <span>technology.</span></h2>
+  <div class="contact-grid">
+    <div class="contact-card"><h3>GitHub</h3><p>My code, experiments and repositories.</p><a href="https://github.com/dipakprajapati260-creator" target="_blank" rel="noopener">Visit my GitHub ↗</a></div>
+    <div class="contact-card"><h3>My Interests</h3><p>Robotics · AI · Electronics · CAD · 3D Printing</p></div>
+    <div class="contact-card"><h3>Currently Learning</h3><p>Sensors, circuits, programming and robot integration.</p></div>
+    <div class="contact-card"><h3>Location</h3><p>Gujarat, India</p></div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-row">
+  <span>© <span id="year"></span> Dipak Prajapati · Built with curiosity.</span>
+  <a href="#home">Back to top ↑</a>
+</div>
+</footer>
+
+<script>
+/* NAVIGATION */
+document.getElementById("menuBtn").onclick=()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+};
+document.querySelectorAll(".nav-links a").forEach(a=>{
+  a.onclick=()=>document.getElementById("navLinks").classList.remove("open");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* TYCOON GAME */
+const canvas=document.getElementById("factoryCanvas");
+const ctx=canvas.getContext("2d");
+
+const catalog={
+  conveyor:{name:"Conveyor Belt",cost:100,income:2,color:"#b8c9d9",type:"belt"},
+  robot:{name:"Robot Arm",cost:250,income:6,color:"#c6a76c",type:"robot"},
+  generator:{name:"Generator",cost:400,income:10,color:"#8eb5c9",type:"generator"},
+  printer:{name:"3D Printer",cost:650,income:18,color:"#a9b7c8",type:"printer"},
+  lab:{name:"AI Research Lab",cost:1200,income:35,color:"#9badd1",type:"lab"}
+};
+
+const defaultState=()=>({
+  cash:500,level:1,bonus:0,
+  machines:[],lastSave:Date.now()
+});
+
+let state;
+try{
+  state=JSON.parse(localStorage.getItem("roboTycoonSave"))||defaultState();
+}catch(e){state=defaultState();}
+
+if(!state || typeof state.cash!=="number" || !Array.isArray(state.machines)){
+  state=defaultState();
+}
+
+state.cash=Math.max(0,state.cash);
+state.level=Math.max(1,state.level||1);
+state.machines=state.machines.filter(m=>catalog[m.type]);
+
+let particles=[];
+let clock=0;
+
+function incomePerSecond(){
+  return state.machines.reduce((sum,m)=>sum+catalog[m.type].income,0);
+}
+
+function formatMoney(n){
+  return "$ "+Math.floor(n).toLocaleString("en-US");
+}
+
+function message(text){
+  document.getElementById("gameMessage").textContent=text;
+}
+
+function saveGame(){
+  state.lastSave=Date.now();
+  localStorage.setItem("roboTycoonSave",JSON.stringify(state));
+}
+
+function updateUI(){
+  document.getElementById("cash").textContent=formatMoney(state.cash);
+  document.getElementById("income").textContent=formatMoney(incomePerSecond());
+  document.getElementById("factoryLevel").textContent=state.level;
+  document.getElementById("machineCount").textContent=state.machines.length;
+
+  document.querySelectorAll(".shop-item").forEach(button=>{
+    const type=button.dataset.item;
+    const cost=type==="upgrade"?2000:catalog[type].cost;
+    button.disabled=state.cash<cost || (type==="upgrade" && state.level>=5);
+  });
+}
+
+function placeMachine(type){
+  const capacity=state.level*8;
+  if(state.machines.length>=capacity){
+    message("Factory full! Buy a factory expansion.");
+    return;
+  }
+  const item=catalog[type];
+  if(!item || state.cash<item.cost){
+    message("Not enough money. Keep earning!");
+    return;
+  }
+
+  state.cash-=item.cost;
+  state.machines.push({
+    type,
+    id:Date.now()+Math.random(),
+    phase:Math.random()*6
+  });
+
+  message(item.name+" installed successfully!");
+  saveGame();
+  updateUI();
+}
+
+function expandFactory(){
+  if(state.level>=5){message("Maximum factory level reached!");return;}
+  if(state.cash<2000){message("You need $2,000 for expansion.");return;}
+  state.cash-=2000;
+  state.level++;
+  message("Factory expanded to level "+state.level+"!");
+  saveGame();
+  updateUI();
+}
+
+document.querySelectorAll(".shop-item").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const type=button.dataset.item;
+    if(type==="upgrade")expandFactory();
+    else placeMachine(type);
+  });
+});
+
+document.getElementById("collectBtn").onclick=()=>{
+  const bonus=50+state.level*10;
+  state.cash+=bonus;
+  message("Business bonus collected: "+formatMoney(bonus));
+  saveGame();updateUI();
+};
+
+document.getElementById("resetGame").onclick=()=>{
+  if(confirm("Reset your factory and start again?")){
+    state=defaultState();
+    saveGame();updateUI();
+    message("Your new factory is ready!");
+  }
+};
+
+/* DRAWING HELPERS */
+function polygon(points,fill,stroke="#ffffff20"){
+  ctx.beginPath();
+  ctx.moveTo(points[0][0],points[0][1]);
+  points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));
+  ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.3;ctx.stroke();}
+}
+
+function iso(x,y,z=0){
+  return [450+(x-y)*42,285+(x+y)*22-z];
+}
+
+function cube(x,y,w,d,h,top,side1,side2){
+  const p=[
+    iso(x,y,h),iso(x+w,y,h),
+    iso(x+w,y+d,h),iso(x,y+d,h)
+  ];
+  const b=[
+    iso(x,y,0),iso(x+w,y,0),
+    iso(x+w,y+d,0),iso(x,y+d,0)
+  ];
+  polygon([p[1],p[2],b[2],b[1]],side1);
+  polygon([p[2],p[3],b[3],b[2]],side2);
+  polygon(p,top);
+}
+
+function drawFloor(){
+  ctx.fillStyle="#142538";ctx.fillRect(0,0,900,600);
+
+  for(let x=-4;x<5;x++){
+    for(let y=-4;y<5;y++){
+      const a=iso(x*1.3,y*1.3);
+      const b=iso(x*1.3+1.3,y*1.3);
+      const c=iso(x*1.3+1.3,y*1.3+1.3);
+      const d=iso(x*1.3,y*1.3+1.3);
+      polygon([a,b,c,d],(x+y)%2===0?"#1d3043":"#192b3e","#2d4358");
+    }
+  }
+
+  // Factory boundary
+  const corners=[iso(-3,-3),iso(3,-3),iso(3,3),iso(-3,3)];
+  polygon(corners,"#ffffff08","#91a9c3");
+}
+
+function drawConveyor(x,y,t){
+  cube(x,y,.85,.5,12,"#778da4","#40566c","#34495f");
+  const p=iso(x+.42,y+.25,14);
+  ctx.fillStyle="#d5dbe4";
+  for(let i=0;i<4;i++){
+    const offset=(t*25+i*20)%65-32;
+    ctx.beginPath();
+    ctx.arc(p[0]+offset,p[1],4,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawRobotArm(x,y,t){
+  cube(x,y,.9,.7,14,"#596e83","#354a60","#2a3e52");
+  const base=iso(x+.45,y+.35,17);
+  const angle=Math.sin(t*2)*.4;
+  const jointX=base[0]+Math.cos(angle)*23;
+  const jointY=base[1]-35;
+  ctx.lineCap="round";
+  ctx.strokeStyle="#c6a76c";ctx.lineWidth=12;
+  ctx.beginPath();ctx.moveTo(base[0],base[1]);ctx.lineTo(jointX,jointY);ctx.stroke();
+  ctx.strokeStyle="#e0c38c";ctx.lineWidth=8;
+  ctx.beginPath();ctx.moveTo(jointX,jointY);ctx.lineTo(jointX+18,jointY-18);ctx.stroke();
+  ctx.fillStyle="#f1d9a7";
+  ctx.beginPath();ctx.arc(jointX,jointY,7,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#c6a76c";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(jointX+18,jointY-18);ctx.lineTo(jointX+28,jointY-12);ctx.moveTo(jointX+18,jointY-18);ctx.lineTo(jointX+22,jointY-29);ctx.stroke();
+}
+
+function drawGenerator(x,y,t){
+  cube(x,y,1,.8,48,"#647e94","#3d5369","#2e4358");
+  const p=iso(x+.5,y+.4,51);
+  ctx.fillStyle="#b8e4ed";
+  ctx.shadowColor="#7bd7ed";ctx.shadowBlur=12;
+  ctx.beginPath();ctx.arc(p[0],p[1],8+Math.sin(t*4)*2,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#d5dbe4";ctx.font="bold 11px Arial";
+  ctx.textAlign="center";ctx.fillText("POWER",p[0],p[1]+25);
+}
+
+function drawPrinter(x,y,t){
+  cube(x,y,1,.9,55,"#8798aa","#4c6277","#354a5e");
+  const p=iso(x+.5,y+.45,58);
+  ctx.fillStyle="#172638";ctx.fillRect(p[0]-20,p[1]-23,40,35);
+  ctx.strokeStyle="#d5dbe4";ctx.lineWidth=3;
+  ctx.strokeRect(p[0]-20,p[1]-23,40,35);
+  ctx.fillStyle="#9dbbd7";
+  ctx.fillRect(p[0]-8,p[1]-14+Math.sin(t*3)*4,16,13);
+  ctx.fillStyle="#d5dbe4";ctx.font="10px Arial";ctx.textAlign="center";
+  ctx.fillText("3D PRINT",p[0],p[1]+27);
+}
+
+function drawLab(x,y,t){
+  cube(x,y,1.4,1,68,"#667f9e","#3c536c","#2b4058");
+  const p=iso(x+.7,y+.5,72);
+  ctx.fillStyle="#142337";ctx.fillRect(p[0]-24,p[1]-28,48,40);
+  ctx.strokeStyle="#a9c8e9";ctx.strokeRect(p[0]-24,p[1]-28,48,40);
+  ctx.fillStyle="#9dc5eb";
+  ctx.shadowColor="#9dc5eb";ctx.shadowBlur=12;
+  ctx.beginPath();ctx.arc(p[0],p[1]-8,8+Math.sin(t*2)*2,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#d5dbe4";ctx.font="10px Arial";ctx.textAlign="center";
+  ctx.fillText("AI LAB",p[0],p[1]+27);
+}
+
+function drawMachine(machine,index){
+  // Place machines in rows, with room to expand.
+  const col=index%4;
+  const row=Math.floor(index/4);
+  const x=-2.2+col*1.35;
+  const y=-1.7+row*1.45;
+  const t=clock+machine.phase;
+
+  if(machine.type==="conveyor")drawConveyor(x,y,t);
+  if(machine.type==="robot")drawRobotArm(x,y,t);
+  if(machine.type==="generator")drawGenerator(x,y,t);
+  if(machine.type==="printer")drawPrinter(x,y,t);
+  if(machine.type==="lab")drawLab(x,y,t);
+
+  // Floating production indicator
+  if(index===state.machines.length-1){
+    const p=iso(x+.5,y+.4,90);
+    ctx.fillStyle="#b9e5c5";ctx.font="bold 12px Arial";
+    ctx.textAlign="center";
+    ctx.fillText("+"+catalog[machine.type].income+"/sec",p[0],p[1]);
+  }
+}
+
+function drawFactory(){
+  clock+=.016;
+  ctx.clearRect(0,0,900,600);
+  drawFloor();
+
+  // Background factory structures
+  cube(-3,-3,6,.25,48,"#526b83","#34495f","#263b51");
+  cube(-3,2.8,.25,.3,42,"#526b83","#34495f","#263b51");
+
+  // Main production lane
+  cube(-2.8,.9,5.6,.22,8,"#687d91","#43576b","#34485c");
+
+  // Decorative overhead lights
+  for(let i=0;i<5;i++){
+    const p=iso(-2.4+i*1.2,-2.6,110);
+    ctx.fillStyle="#a9c9e8";
+    ctx.shadowColor="#9dc5eb";ctx.shadowBlur=13;
+    ctx.beginPath();ctx.arc(p[0],p[1],4,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;
+  }
+
+  // Entrance and sign
+  const sign=iso(0,-3,115);
+  ctx.fillStyle="#d5dbe4";ctx.textAlign="center";
+  ctx.font="bold 17px Arial";
+  ctx.fillText("ROBO INDUSTRIES",sign[0],sign[1]);
+  ctx.font="10px Arial";ctx.fillStyle="#9dbbd7";
+  ctx.fillText("AUTOMATED PRODUCTION",sign[0],sign[1]+18);
+
+  state.machines.forEach(drawMachine);
+
+  // Tiny moving products on the production lane
+  for(let i=0;i<5;i++){
+    const p=iso(-2.4+((clock*0.5+i*1.15)%5),1.15,17);
+    ctx.fillStyle="#c6a76c";
+    ctx.fillRect(p[0]-5,p[1]-4,10,8);
+  }
+
+  // Empty factory guidance
+  if(state.machines.length===0){
+    const p=iso(0,0,35);
+    ctx.fillStyle="#d5dbe4";ctx.textAlign="center";
+    ctx.font="bold 18px Arial";
+    ctx.fillText("YOUR FACTORY STARTS HERE",p[0],p[1]);
+    ctx.font="13px Arial";ctx.fillStyle="#9dbbd7";
+    ctx.fillText("Buy a machine from the shop panel",p[0],p[1]+25);
+  }
+
+  requestAnimationFrame(drawFactory);
+}
+
+/* Passive earnings and offline progress */
+const elapsed=Math.min(
+  Math.max(0,(Date.now()-(state.lastSave||Date.now()))/1000),
+  60*60*4
+);
+if(elapsed>5 && incomePerSecond()>0){
+  const offlineEarned=Math.floor(elapsed*incomePerSecond());
+  state.cash+=offlineEarned;
+  message("Welcome back! Your factory earned "+formatMoney(offlineEarned)+" while you were away.");
+}
+
+setInterval(()=>{
+  const income=incomePerSecond();
+  if(income>0){
+    state.cash+=income;
+    updateUI();
+  }
+  saveGame();
+},1000);
+
+updateUI();
+saveGame();
+requestAnimationFrame(drawFactory);
+</script>
+</body>
+</html>
